@@ -5,3 +5,4 @@ outB/
 node_modules/
 shoot.cjs
 *.log
+dashboard/data.js
