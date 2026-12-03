@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token Radar &middot; pre-token protocols ranked</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Token Radar</h1>
+    <p class="tagline">Pre-token protocols ranked by implied value, with the steps to farm each one.</p>
+  </header>
+
+  <section class="controls">
+    <input id="search" type="search" placeholder="Filter by name, slug, category or chain&hellip;" aria-label="Filter protocols">
+    <div class="toggles">
+      <label><input type="checkbox" id="only-early" checked> Hide watchlist (early only)</label>
+      <select id="chain" aria-label="Filter by chain">
+        <option value="">All chains</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="summary" id="summary" aria-live="polite"></section>
+
+  <main class="board" id="board" role="table" aria-label="Ranked protocols"></main>
+
+  <div class="drawer" id="drawer" hidden aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <button class="close" id="drawer-close" aria-label="Close detail">&times;</button>
+      <h2 id="drawer-title"></h2>
+      <div id="drawer-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

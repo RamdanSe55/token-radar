@@ -1,0 +1,14 @@
+{
+  "name": "token-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "token-radar-01: rank pre-token protocols by implied value and show how to farm each.",
+  "main": "main.ts",
+  "scripts": {
+    "start": "node main.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

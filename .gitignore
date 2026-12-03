@@ -1,0 +1,7 @@
+input/
+out/
+outA/
+outB/
+node_modules/
+shoot.cjs
+*.log

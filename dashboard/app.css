@@ -1,0 +1,148 @@
+/* Token Radar: a dark, dense, readable board. No framework, no build step. */
+
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --line: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --up: #3fb950;
+  --down: #f85149;
+  --watch: #d29922;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 0 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.topbar { padding: 1.5rem 1.25rem 0.75rem; border-bottom: 1px solid var(--line); }
+.topbar h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.01em; }
+.tagline { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.controls input[type="search"] {
+  flex: 1 1 260px;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.toggles { display: flex; gap: 0.9rem; align-items: center; flex-wrap: wrap; }
+.toggles label { color: var(--muted); font-size: 0.9rem; cursor: pointer; }
+.toggles select {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.summary { padding: 0.75rem 1.25rem; color: var(--muted); font-size: 0.9rem; }
+
+.board { padding: 0 1.25rem; }
+
+/* Each row is a labelled grid so the columns line up without a real <table>. */
+.row {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(9rem, 1.4fr) minmax(8rem, 1fr) minmax(7rem, 1fr) 6rem 4.5rem minmax(9rem, 1fr);
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.row:hover { background: var(--panel); }
+.row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.row.head {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: default;
+  border-bottom: 1px solid var(--line);
+}
+.row.head:hover { background: transparent; }
+
+.rank { color: var(--muted); font-variant-numeric: tabular-nums; }
+.name { font-weight: 600; }
+.badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--watch);
+  border-radius: 999px;
+  color: var(--watch);
+  font-size: 0.7rem;
+  font-weight: 500;
+  vertical-align: middle;
+}
+.cat, .chains { color: var(--muted); font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tvl, .value { font-variant-numeric: tabular-nums; }
+.value { font-weight: 600; color: var(--accent); }
+.change.up { color: var(--up); }
+.change.down { color: var(--down); }
+
+.empty { color: var(--muted); padding: 1.5rem 0.5rem; }
+
+/* Detail drawer */
+.drawer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 10;
+}
+.drawer[hidden] { display: none; }
+.drawer-panel {
+  width: min(30rem, 100%);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  padding: 1.5rem;
+  position: relative;
+}
+.drawer-panel h2 { margin: 0 2rem 1rem 0; font-size: 1.3rem; }
+.drawer-panel h3 { margin: 1.5rem 0 0.5rem; font-size: 1rem; color: var(--accent); }
+.close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.facts { list-style: none; padding: 0; margin: 0; }
+.facts li { padding: 0.3rem 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+.steps { padding-left: 1.2rem; }
+.steps li { margin: 0.5rem 0; }
+
+@media (max-width: 760px) {
+  .row { grid-template-columns: 2.5rem 1.4fr 1fr 6rem; }
+  .row > :nth-child(4), .row > :nth-child(5), .row > :nth-child(6) { display: none; }
+}
